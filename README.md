@@ -1,0 +1,331 @@
+# Felipenor PIX Checkout for Mercado Pago
+
+Plugin independente para WordPress que permite criar e administrar uma loja virtual, cadastrar produtos e receber pagamentos via PIX pelo Mercado Pago, com carrinho e checkout próprios, sem exigir WooCommerce. Não é afiliado nem endossado pelo Mercado Pago.
+
+> **Atenção:** este plugin integra com a API do Mercado Pago. Teste o fluxo completo com credenciais de teste antes de ativar pagamentos em produção.
+
+## Recursos
+
+- Cadastro de produtos físicos e digitais, com preço atual, valor antigo opcional para promoções, imagens, resumo e controle de estoque.
+- Exibição automática do desconto e da economia quando o valor antigo for maior que o valor atual.
+- Prévia configurável de parcelas por produto para uma futura integração de cartão: o administrador define o máximo e pode deixar o comprador escolher a quantidade. Nesta versão, o pagamento continua exclusivamente por PIX à vista.
+- Vitrine de produtos com busca, carrinho rápido e checkout centralizado.
+- Geração de QR Code PIX e código copia e cola.
+- Atualização do status do pedido por notificações (webhook) e consulta de pagamento.
+- Área do cliente refeita como portal de conta: criação de conta, login e acesso aos pedidos vinculados. Para ativar o cadastro, o administrador deve marcar "Qualquer pessoa pode se registrar" em **Configurações > Geral > Membros** do WordPress.
+- Página de login exclusiva, bonita e separada para clientes; compradores não são direcionados ao `wp-login.php`.
+- Botão amarelo **Esqueci minha senha** com páginas próprias de recuperação e redefinição; clientes não precisam abrir `wp-login.php`.
+- As páginas de recuperação e redefinição são recriadas automaticamente quando necessário e avisam claramente se a hospedagem não conseguir enviar o e-mail.
+- Alternativa manual para recuperação: se o envio automático falhar, o cliente pode solicitar ajuda ao dono da loja. A guia **Solicitações de senha** permite atualizar o e-mail, gerar ou informar uma senha e copiar uma mensagem pronta para envio manual.
+- Acompanhamento de entrega para pedidos físicos, com situação fixa, localização livre, código de rastreio e mensagem ao cliente.
+- Campos personalizados no checkout.
+- Instruções configuráveis para entrega digital e dados de endereço para produtos físicos.
+- Painel administrativo para produtos, pedidos, clientes, páginas da loja e configurações.
+- Botão nas configurações para limpar o cache do WordPress e plugins de cache compatíveis após atualizações.
+- **Dark Mode opcional**, desativado por padrão: o administrador pode ativá-lo manualmente, definir modo inicial, cores, tamanho, posição desktop/mobile, animações, tooltip, imagens da Biblioteca de Mídia e pré-visualizar o botão antes de salvar.
+- Preferência individual de modo claro ou escuro salva no navegador, com botão flutuante alinhado acima do carrinho sem interferir no checkout.
+- Modo de teste do Mercado Pago.
+
+## Requisitos
+
+- WordPress 6.2 ou superior.
+- PHP 7.0 ou superior.
+- Conta do Mercado Pago com PIX habilitado.
+- Site acessível por HTTPS para uso em produção e recebimento confiável das notificações.
+
+## Instalação
+
+### Pelo painel do WordPress
+
+1. Acesse **Plugins > Adicionar novo > Enviar plugin**.
+2. Selecione o arquivo ZIP do plugin e clique em **Instalar agora**.
+3. Ative **Felipenor PIX Checkout for Mercado Pago**.
+
+### Manualmente
+
+1. Envie a pasta `felipenor-pix-checkout-for-mercado-pago` para `wp-content/plugins/`.
+2. No painel do WordPress, acesse **Plugins** e ative o plugin.
+
+Na ativação, o plugin cria as páginas Loja, Carrinho, Checkout e Portal do Cliente, se necessário. O Portal do Cliente usa uma URL nova e independente para evitar conteúdos antigos em cache.
+
+## Configuração do Mercado Pago
+
+1. No painel, acesse **Felipenor PIX Checkout > Configurações**.
+2. Ative o modo de teste e informe o **Access Token de teste** para validar a integração.
+3. Depois dos testes, desative o modo de teste e informe o **Access Token de produção**.
+4. Confira as páginas selecionadas para Carrinho e Checkout.
+
+O plugin envia o Access Token ao Mercado Pago para criar e consultar pagamentos. A tela de configuração também tem campos de Public Key, mas ela não é usada pelas chamadas de pagamento atuais do plugin.
+
+O webhook é enviado nas requisições de pagamento. A URL registrada pelo plugin é:
+
+```text
+https://SEU-SITE/wp-json/felipix/v1/webhook
+```
+
+Substitua `SEU-SITE` pelo domínio da instalação. O site precisa permitir requisições REST e comunicação de saída com `api.mercadopago.com`.
+
+## Uso
+
+Cadastre produtos em **Felipenor PIX Checkout > Produtos PIX**. As páginas criadas pelo plugin usam estes shortcodes:
+
+| Shortcode | Função |
+| --- | --- |
+| `[felipix_products]` | Exibe a vitrine de produtos. |
+| `[felipix_products limit="12"]` | Exibe até 12 produtos na vitrine. |
+| `[felipix_cart]` | Exibe o carrinho. |
+| `[felipix_checkout]` | Exibe o checkout do carrinho. |
+| `[felipix_checkout_novo]` | Exibe o novo Checkout independente. |
+| `[felipix_checkout id="123"]` | Exibe um produto específico com checkout direto; troque `123` pelo ID do produto. |
+| `[felipix_portal_cliente]` | Exibe o novo Portal do Cliente: permite criar uma conta, entrar no site e consultar os pedidos vinculados. |
+| `[felipix_portal_cliente_novo]` | Exibe o novo Portal do Cliente independente. |
+| `[felipix_login_cliente_novo]` | Exibe o login independente para clientes. |
+| `[felipix_login_cliente_publico]` | Exibe o login público de clientes criado automaticamente em `/login-cliente/`. |
+| `[felipix_recuperar_senha_cliente]` | Exibe a recuperação de senha criada automaticamente em `/recuperar-senha/`. |
+| `[felipix_redefinir_senha_cliente]` | Exibe a tela de nova senha criada automaticamente em `/redefinir-senha/`. |
+
+O botão **Esqueci minha senha** abre a recuperação diretamente pela página pública de login, para continuar funcionando mesmo quando o tema ou o cache do site interferir nas páginas auxiliares.
+
+Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
+
+## Atualização 1.15.28
+
+- Em **Produtos PIX**, foi adicionada a coluna **Posição**: arraste um produto pela alça `↕` ou digite o número desejado. A Loja passa a exibir os produtos nessa ordem, sem precisar alterar a data de publicação.
+- Descrições longas agora são resumidas e limitadas visualmente nos cards da Loja, preservando o layout sem ocultar o conteúdo completo no editor do produto.
+- Os campos de preço agora aceitam formatos brasileiros e internacionais, inclusive separador de milhar: `99,90`, `99.90`, `1.299,90` e `1,299.90`.
+- Inclui as correções da análise Plugin Check: compatibilidade declarada com WordPress 7.2 e tratamento reforçado das entradas do Dark Mode, carrinho e avisos de cadastro.
+
+## Atualização 1.15.27
+
+- Atualizado o cabeçalho de compatibilidade para WordPress 7.2, eliminando o erro que impedia o plugin de constar como testado na versão atual.
+- Corrigidos os avisos do Plugin Check relacionados à sanitização das configurações do Dark Mode, dados JSON do carrinho e mensagem de retorno do cadastro do cliente.
+- A versão foi elevada para 1.15.27, permitindo que o WordPress.org anuncie esta correção como uma atualização separada.
+
+## Atualização 1.15.26
+
+- Corrigido o formulário do **Dark Mode**, que era bloqueado porque o campo de arredondamento vinha com `999`, apesar de aceitar no máximo `80`. O valor padrão agora é 80 e instalações que já tinham 999 são corrigidas automaticamente.
+- Corrigido o salvamento da ativação do Dark Mode; depois de marcar e salvar, o botão flutuante passa a ser carregado no site.
+- Em **Solicitações de senha**, solicitações já concluídas agora exibem o botão seguro **Apagar solicitação**.
+- A versão foi atualizada para 1.15.26 para que instalações com 1.15.25 recebam o aviso oficial de atualização no painel do WordPress.
+
+## Atualização 1.15.25
+
+- Corrigida a persistência da ativação do Dark Mode: as preferências agora ficam em uma configuração exclusiva e não podem ser substituídas ao salvar outras telas do plugin.
+- Após salvar, a tela informa claramente se o Dark Mode ficou ativado ou desativado.
+- Adicionada a guia **Dark Mode** ao painel do plugin, com ativação manual. O recurso começa desativado em instalações novas e atualizações, preservando integralmente a aparência existente do site.
+- Adicionado botão flutuante elegante para o visitante alternar entre modo claro e escuro sem recarregar a página; por padrão, ele fica alinhado acima do botão do carrinho.
+- O administrador pode configurar modo inicial, preferência persistente no navegador, posição e dimensões para desktop e celular, cores, borda, sombra, formato, ícones, imagens personalizadas, tooltip, animações e velocidade.
+- Adicionada pré-visualização interativa do botão Dark Mode no painel e seleção de imagens pela Biblioteca de Mídia do WordPress.
+- Adicionado o ícone oficial do plugin para o diretório do WordPress.org.
+
+## Atualização 1.15.24
+
+- A Política de Privacidade ganhou um modelo profissional, completo e organizado, com informações sobre contas, pedidos, entrega, PIX, Mercado Pago, segurança, compartilhamento, retenção e direitos do cliente.
+- Em **Páginas e Privacidade**, o administrador pode aplicar explicitamente o novo modelo completo à página de privacidade já criada e depois editá-la normalmente.
+- Corrigidos os apontamentos restantes do **Plugin Check**, incluindo escape seguro de saídas na tela de páginas, validação de parâmetros públicos de recuperação de senha e documentação dos usos necessários de APIs nativas do WordPress.
+- Melhorada a rotina única de migração de dados legados, mantendo compatibilidade com instalações anteriores sem alterar pedidos, produtos ou configurações existentes.
+- Corrigido o carrinho que podia aparecer vazio logo após adicionar produtos: os itens não são mais apagados quando uma resposta temporária de AJAX/cache falhar, e os dados enviados ao servidor são lidos corretamente.
+- O painel rápido do carrinho passa a abrir automaticamente após adicionar um produto e mantém uma reserva local segura dos itens para navegação entre páginas.
+- A versão permanece **1.15.24**, pois estas são correções de manutenção da mesma versão publicada.
+
+## Atualização 1.15.23
+
+- O Portal do Cliente agora permite editar nome, e-mail, endereço, cidade, CEP e senha.
+- Clientes podem solicitar reembolso de pedidos pagos; a solicitação fica registrada para avaliação da loja e não estorna automaticamente pelo Mercado Pago.
+- Adicionada a seção **Páginas e Privacidade**: o administrador seleciona a página de cada shortcode ou cria uma nova página exclusiva pelo painel.
+- Adicionado botão para criar uma Política de Privacidade editável, explicando os dados de pedidos, contas, entrega e PIX/Mercado Pago.
+- A criação automática de páginas foi preservada, mas usa somente slugs exclusivos `felipix-` e nunca altera páginas existentes, inclusive do BuddyPress.
+
+## Atualização 1.15.22
+
+- Todos os identificadores internos foram atualizados para o prefixo exclusivo `felipix`, conforme a revisão do WordPress.org.
+- A atualização migra automaticamente dados de instalações anteriores: produtos, pedidos, configurações, páginas gerenciadas e metadados.
+- Os estilos e scripts das páginas do cliente e do painel passaram a ser carregados pelas APIs oficiais de enqueue do WordPress.
+- Reforçada a autorização administrativa: alterações de conta pela solicitação de senha exigem também a permissão `edit_user` para aquele usuário.
+
+## Atualização 1.15.21
+
+- Adicionado o campo opcional **Valor antigo** aos produtos. Quando ele for maior que o valor atual, a loja mostra o preço anterior riscado, o preço promocional e quanto o cliente economiza em reais e percentual.
+- Adicionada a configuração por produto de parcelas para a futura forma de pagamento por cartão de crédito: escolha o máximo de 2 a 12 parcelas e se a vitrine deve mostrar o máximo ou deixar o comprador escolher.
+- A configuração de parcelas ainda é uma prévia: o checkout desta versão processa somente PIX à vista e não cobra cartão de crédito.
+
+## Atualização 1.15.20
+
+- A solicitação de nova senha agora envia um aviso para o e-mail administrativo do WordPress e informa claramente ao cliente se o e-mail foi enviado ou se o pedido ficou somente registrado no painel.
+- Corrigida a prioridade do aviso: após solicitar ajuda, o cliente vê o resultado do envio ao dono mesmo quando a URL ainda contém o erro anterior de recuperação.
+- Adicionado o botão para gerar uma senha segura automaticamente; o administrador também continua podendo digitar a senha manualmente.
+- O menu administrativo mostra um contador ao lado de **Pedidos** para pedidos novos e ao lado de **Solicitações de senha** para pedidos pendentes de atendimento.
+
+## Atualização 1.15.19
+
+- Quando a hospedagem não consegue enviar a recuperação por e-mail, o cliente pode solicitar uma nova senha ao dono da loja na própria tela.
+- Adicionada a guia **Solicitações de senha** no painel: o administrador pode trocar o e-mail, definir uma nova senha e copiar uma mensagem pronta para enviar ao cliente.
+
+## Atualização 1.15.18
+
+- A recuperação de senha agora usa o mesmo fluxo nativo de envio do WordPress usado por `wp-login.php`, mas o link recebido abre a página pública de redefinição do cliente.
+
+## Atualização 1.15.17
+
+- Atualizada a página informativa `index.html` com o novo nome público, versão, requisitos e funcionamento atual das contas de clientes.
+
+## Atualização 1.15.16
+
+- Corrigido o botão **Esqueci minha senha**: o formulário de recuperação é aberto pela página pública de login do cliente, sem encaminhar compradores ao `wp-login.php`.
+- As páginas de login, recuperação e redefinição de senha, com seus respectivos shortcodes, são criadas na ativação e reparadas automaticamente quando necessário.
+- Adicionada uma mensagem clara caso o serviço de e-mail da hospedagem não consiga enviar o link de redefinição.
+- A ativação não altera mais páginas existentes: quando um slug necessário estiver ocupado, o plugin cria uma página própria com prefixo `felipix-` e preserva integralmente o conteúdo do site.
+- Revisadas as leituras de pedidos, a invalidação do cache e a proteção de ações administrativas.
+
+## Histórico de versões anteriores
+
+### 1.5.16
+
+- A recuperação de senha saiu da tela padrão do WordPress e passou a usar páginas próprias de recuperação e redefinição para clientes.
+
+### 1.5.15
+
+- Adicionado o botão amarelo **Esqueci minha senha** ao login do cliente, usando o fluxo seguro de recuperação do WordPress.
+
+### 1.5.14
+
+- Garantida a criação e o reparo automático da página `/login-cliente/`.
+- O acesso do Portal do Cliente passou a ser um botão direcionado à página de login própria.
+
+### 1.5.13
+
+- Adicionado o shortcode `[felipix_login_cliente_publico]` e a criação automática da página de login do cliente.
+- O visual de cadastro e login passou a funcionar de forma independente do tema.
+
+### 1.5.12
+
+- Aplicados os templates independentes de Checkout, Portal do Cliente e Login também nas páginas que ainda usavam shortcodes antigos.
+- Corrigidos links de menu e destinos antigos que ainda exibiam o layout limitado pelo tema.
+
+### 1.5.11
+
+- Checkout, Portal do Cliente e Login foram refeitos como páginas independentes e os destinos antigos passaram a redirecionar para elas.
+
+### 1.5.10
+
+- Links de menu da antiga Área do Cliente passaram a ser migrados automaticamente para o Portal do Cliente.
+- Adicionada a URL atual do portal nas configurações.
+
+### 1.5.9
+
+- Corrigido o deslocamento do Portal do Cliente e do login causado pelo template de largura total.
+
+### 1.5.8
+
+- Portal do Cliente redesenhado com visual responsivo e página de login exclusiva para compradores.
+
+### 1.5.7
+
+- Criada uma nova URL independente para o Portal do Cliente, contornando conteúdo antigo em cache.
+
+### 1.5.6
+
+- Adicionado botão para limpar cache do WordPress e de plugins compatíveis, além de orientações sobre CDN.
+
+### 1.5.5
+
+- Área do Cliente refeita para usar contas padrão do WordPress, sem o antigo JavaScript de verificação por e-mail.
+
+### 1.5.4
+
+- Removidas as configurações SMTP, e-mails de teste e códigos de verificação. O acesso aos pedidos passou a ser somente por conta de cliente.
+
+### 1.5.3
+
+- Forçado o uso das interfaces atuais de Checkout e Área do Cliente e adicionado template protegido contra barras laterais do tema.
+
+### 1.5.2
+
+- A criação de conta tornou-se o fluxo principal da Área do Cliente; adicionadas instruções para habilitar o cadastro de membros no WordPress.
+
+### 1.5.1
+
+- Adicionado checkout independente e centralizado, além do acompanhamento de entrega de produtos físicos.
+
+### 1.5.0
+
+- Adicionada criação de conta sem exigir SMTP, pedidos vinculados à conta, busca na loja e melhorias de visual e centralização para Loja, Carrinho, Checkout e Área do Cliente.
+
+### 1.4.9
+
+- Adicionadas configurações SMTP e ferramenta de teste de e-mail para os códigos de verificação da Área do Cliente.
+
+### 1.4.8
+
+- Adicionado acesso à Área do Cliente pela conta já conectada e melhorada a mensagem de erro de envio de e-mail.
+
+### 1.4.7
+
+- Adicionados controles administrativos para editar dados de clientes ou remover permanentemente um cliente e seus pedidos associados.
+
+### 1.4.6
+
+- Corrigidas páginas existentes da Loja, adicionado carrinho rápido e melhorada a vitrine.
+
+### 1.4.5
+
+- Corrigidos os apontamentos de segurança, internacionalização, sanitização e tabela personalizada reportados pelo Plugin Check.
+
+### 1.4.4
+
+- Adicionados controles para marcar pedidos como pagos, cancelados, reembolsados, pendentes ou rejeitados; pedidos pagos passaram a compor o faturamento do painel.
+
+### 1.4.3
+
+- Adicionados controles de exclusão permanente de pedidos no painel e na tela de Pedidos; restaurado o aviso de doação no administrativo.
+
+### 1.4.2
+
+- Corrigido um erro crítico no painel do WordPress causado por um callback removido.
+
+### 1.4.1
+
+- A Área do Cliente passou a exigir código temporário enviado por e-mail para exibir pedidos.
+- Adicionadas informações sobre os dados armazenados e compartilhados com o Mercado Pago.
+
+### 1.4.0
+
+- Produtos passaram a poder ser físicos ou digitais, com endereço de entrega para físicos e entrega pelo site para digitais.
+- Adicionados endereço da loja, instruções de entrega digital, rótulos de produto e atualização do link de credenciais Mercado Pago.
+
+### 1.3.1
+
+- Corrigida a criação de páginas Loja, Carrinho e Checkout com seus shortcodes e atualizado o link de credenciais Mercado Pago.
+
+### 1.3.0
+
+- Criado painel administrativo com produtos, pedidos, clientes, páginas, checkout, carrinho, Área do Cliente e campos personalizados.
+- Adicionado `[felipix_area_cliente]`, campos personalizados salvos com pedidos e correção de páginas de produto com erro 404.
+
+### 1.2.0
+
+- Criadas automaticamente as páginas Loja, Carrinho e Checkout; adicionado o shortcode `[felipix_checkout]` e a configuração de página de checkout.
+
+### 1.1.0
+
+- Adicionadas galerias de imagens, resumo curto, quantidade e estoque, carrinho e shortcode `[felipix_cart]`.
+
+### 1.0.0
+
+- Lançamento inicial com catálogo de produtos, checkout PIX Mercado Pago, gerenciamento de pedidos e webhook.
+
+## Dados e privacidade
+
+Para processar pedidos, o plugin armazena no banco de dados do WordPress informações como itens, valor, status do pedido, nome, e-mail, CPF e, quando aplicável, dados de entrega e campos extras do checkout. Quando o cliente cria uma conta, o WordPress armazena a senha de forma protegida (hash) e os novos pedidos são vinculados a essa conta. Solicitações manuais de nova senha armazenam o e-mail da conta, data e situação do pedido no banco do WordPress até que o administrador o conclua. Para criar e consultar pagamentos, o plugin envia ao Mercado Pago os dados necessários à transação.
+
+O administrador do site deve revisar sua política de privacidade e informar os clientes sobre o tratamento e compartilhamento desses dados. Nunca publique Access Tokens em repositórios, capturas de tela ou arquivos de configuração versionados.
+
+## Compatibilidade e suporte
+
+O cabeçalho atual do plugin declara compatibilidade mínima com WordPress 6.2 e PHP 7.0. A compatibilidade com versões mais recentes do WordPress deve ser confirmada em testes antes de cada lançamento.
+
+Para relatar um problema ou sugerir uma melhoria, abra uma issue no repositório GitHub onde este plugin estiver publicado e inclua as versões do WordPress, PHP e do plugin. **Não inclua credenciais nem dados pessoais** no relato.
+
+## Licença
+
+GPL-2.0-or-later, conforme declarado no cabeçalho do plugin. Consulte o [texto da licença GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
