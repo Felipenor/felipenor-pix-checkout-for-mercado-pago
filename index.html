@@ -874,6 +874,22 @@
 		.video-frame { overflow: hidden; max-width: 920px; margin: 34px auto 0; border: 1px solid var(--line); border-radius: 20px; background: #081c32; box-shadow: var(--shadow); }
 		.video-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 
+		/* ---------- Vídeo aleatório e convite do canal ---------- */
+		.channel-video-popup { position: fixed; z-index: 90; left: 18px; bottom: 18px; width: min(360px, calc(100vw - 36px)); overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; background: #071526; box-shadow: 0 18px 48px rgba(7,21,38,.3); }
+		.channel-video-popup[hidden], .channel-subscribe-modal[hidden] { display: none; }
+		.channel-video-popup iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+		.channel-close { position: absolute; top: 9px; right: 9px; display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 50%; background: rgba(7,21,38,.82); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+		.channel-close:hover { background: #d84b55; }
+		.channel-subscribe-modal { position: fixed; z-index: 91; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(7,21,38,.58); }
+		.channel-subscribe-card { position: relative; width: min(430px, 100%); padding: 34px; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; background: #fff; box-shadow: var(--shadow); text-align: center; }
+		.channel-subscribe-card h3 { margin-bottom: 10px; font-size: 1.45rem; }
+		.channel-subscribe-card p { margin-bottom: 22px; color: var(--muted); }
+		.channel-subscribe-card .button { width: 100%; background: #ff0033; color: #fff; }
+		.channel-subscribe-card .button:hover { background: #d9002c; }
+		.channel-subscribe-card .channel-close { top: 12px; right: 12px; background: #edf2f6; color: #263a52; }
+		.channel-subscribe-card .channel-close:hover { background: #d84b55; color: #fff; }
+		@media (max-width: 640px) { .channel-video-popup { left: 12px; bottom: 12px; width: min(310px, calc(100vw - 24px)); } }
+
 		.notice-box {
 			display: grid;
 			grid-template-columns: auto 1fr;
@@ -1441,8 +1457,36 @@
 		</div>
 	</footer>
 
+	<div class="channel-video-popup" id="channel-video-popup" aria-label="Vídeo recomendado do canal">
+		<button class="channel-close" id="channel-video-close" type="button" aria-label="Fechar vídeo recomendado">×</button>
+		<iframe id="channel-video-frame" title="Vídeo recomendado do canal Felipenor" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+	</div>
+
+	<div class="channel-subscribe-modal" id="channel-subscribe-modal" role="dialog" aria-modal="true" aria-labelledby="channel-subscribe-title">
+		<div class="channel-subscribe-card">
+			<button class="channel-close" id="channel-subscribe-close" type="button" aria-label="Fechar convite de inscrição">×</button>
+			<h3 id="channel-subscribe-title">Inscreva-se no meu canal do YouTube</h3>
+			<p>Acompanhe novos tutoriais e novidades sobre WordPress, lojas e tecnologia.</p>
+			<a class="button" href="https://www.youtube.com/channel/UC3THqpLnrmjAnVJ93MaGfZw?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Inscrever-se no canal <span class="arrow" aria-hidden="true">↗</span></a>
+		</div>
+	</div>
+
 	<script>
 		(function () {
+			var videos = ['277W6mWuE-o', '2DXvEutCUJ0', 'spnNZg6CpAA', 'ZgOYrcSPTLk', 'lXqGlXhwi_4', '8C3PuYuJxHI', '0uVdmiQs-80', '3pbGsdvg--4', '6myOmfCcwv4', 'ElWyIQs3d64', '6HqJH8Vf0IA', 'Z56VyICr_gs', 'eEde8r3lSGA', '3-0_vRT48F4', 'SHe49S7lpvs', '3M9c-aPMHtk', 'r65hBefPMFA', 'EL99ePChnG4', 'X48NsvjOEC8', 'E79Ggli3a30', 'aW-eaYPKbTw', 'ydo0HYPBitM', 'HRRRUHbg4ps', '-06RnQ4hF4o', 'LdcMtSvQyDM', 'g6HYnyMCxYI', 'U1Jb5CRQDFc', '2XT3llEl4Y', 'C1CYIwOcNl4', 'slU5wIIe9kA', 'dnKj1O8MoA', 'kJUhWUzd-OM', 'kR3HE2hZVRg', 'Rm4YIX8hn2E', 'yQqDhAGCid0', 'd9Zt2pEnkE0', 'I0GFon4JCY', 'f09uzCKnsjk', '4rs0QGEnWxA', 'ECSz5wJ_dds', 'T1SSibj1PyY', 'YDGYXVdqqzM', 'tgJMeW1OCfg', 'rPLyDRC--zE', 'udfPBPHntfw', 'L6KU7pZHvN8', 'PrMCJ8Ax4v4', 'XYURaLDqXG4', 'YsjYRvK3KFg', 'UXbVpB1SVV8', '8pQjNYdmYcU'];
+			var videoPopup = document.getElementById('channel-video-popup');
+			var videoFrame = document.getElementById('channel-video-frame');
+			var videoClose = document.getElementById('channel-video-close');
+			var subscribeModal = document.getElementById('channel-subscribe-modal');
+			var subscribeClose = document.getElementById('channel-subscribe-close');
+			if (videoPopup && videoFrame && videos.length) {
+				videoFrame.src = 'https://www.youtube.com/embed/' + videos[Math.floor(Math.random() * videos.length)] + '?autoplay=1&mute=1&controls=1&rel=0&playsinline=1';
+				if (videoClose) videoClose.addEventListener('click', function () { videoPopup.hidden = true; videoFrame.src = 'about:blank'; });
+			}
+			if (subscribeModal && subscribeClose) {
+				subscribeClose.addEventListener('click', function () { subscribeModal.hidden = true; });
+				subscribeModal.addEventListener('click', function (event) { if (event.target === subscribeModal) subscribeModal.hidden = true; });
+			}
 			var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 			/* Revelação ao rolar */
