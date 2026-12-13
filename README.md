@@ -60,7 +60,7 @@ O plugin envia o Access Token ao Mercado Pago para criar e consultar pagamentos.
 O webhook é enviado nas requisições de pagamento. A URL registrada pelo plugin é:
 
 ```text
-https://SEU-SITE/wp-json/felipix/v1/webhook
+https://SEU-SITE/wp-json/fpay/v1/webhook
 ```
 
 Substitua `SEU-SITE` pelo domínio da instalação. O site precisa permitir requisições REST e comunicação de saída com `api.mercadopago.com`.
@@ -71,18 +71,18 @@ Cadastre produtos em **Felipenor PIX Checkout > Produtos PIX**. As páginas cria
 
 | Shortcode | Função |
 | --- | --- |
-| `[felipix_products]` | Exibe a vitrine de produtos. |
-| `[felipix_products limit="12"]` | Exibe até 12 produtos na vitrine. |
-| `[felipix_cart]` | Exibe o carrinho. |
-| `[felipix_checkout]` | Exibe o checkout do carrinho. |
-| `[felipix_checkout_novo]` | Exibe o novo Checkout independente. |
-| `[felipix_checkout id="123"]` | Exibe um produto específico com checkout direto; troque `123` pelo ID do produto. |
-| `[felipix_portal_cliente]` | Exibe o novo Portal do Cliente: permite criar uma conta, entrar no site e consultar os pedidos vinculados. |
-| `[felipix_portal_cliente_novo]` | Exibe o novo Portal do Cliente independente. |
-| `[felipix_login_cliente_novo]` | Exibe o login independente para clientes. |
-| `[felipix_login_cliente_publico]` | Exibe o login público de clientes criado automaticamente em `/login-cliente/`. |
-| `[felipix_recuperar_senha_cliente]` | Exibe a recuperação de senha criada automaticamente em `/recuperar-senha/`. |
-| `[felipix_redefinir_senha_cliente]` | Exibe a tela de nova senha criada automaticamente em `/redefinir-senha/`. |
+| `[fpay_products]` | Exibe a vitrine de produtos. |
+| `[fpay_products limit="12"]` | Exibe até 12 produtos na vitrine. |
+| `[fpay_cart]` | Exibe o carrinho. |
+| `[fpay_checkout]` | Exibe o checkout do carrinho. |
+| `[fpay_checkout_novo]` | Exibe o novo Checkout independente. |
+| `[fpay_checkout id="123"]` | Exibe um produto específico com checkout direto; troque `123` pelo ID do produto. |
+| `[fpay_portal_cliente]` | Exibe o novo Portal do Cliente: permite criar uma conta, entrar no site e consultar os pedidos vinculados. |
+| `[fpay_portal_cliente_novo]` | Exibe o novo Portal do Cliente independente. |
+| `[fpay_login_cliente_novo]` | Exibe o login independente para clientes. |
+| `[fpay_login_cliente_publico]` | Exibe o login público de clientes criado automaticamente em `/login-cliente/`. |
+| `[fpay_recuperar_senha_cliente]` | Exibe a recuperação de senha criada automaticamente em `/recuperar-senha/`. |
+| `[fpay_redefinir_senha_cliente]` | Exibe a tela de nova senha criada automaticamente em `/redefinir-senha/`. |
 
 O botão **Esqueci minha senha** abre a recuperação diretamente pela página pública de login, para continuar funcionando mesmo quando o tema ou o cache do site interferir nas páginas auxiliares.
 
@@ -159,11 +159,11 @@ Assista ao passo a passo para criar sua loja com o Felipenor PIX Checkout for Me
 - Clientes podem solicitar reembolso de pedidos pagos; a solicitação fica registrada para avaliação da loja e não estorna automaticamente pelo Mercado Pago.
 - Adicionada a seção **Páginas e Privacidade**: o administrador seleciona a página de cada shortcode ou cria uma nova página exclusiva pelo painel.
 - Adicionado botão para criar uma Política de Privacidade editável, explicando os dados de pedidos, contas, entrega e PIX/Mercado Pago.
-- A criação automática de páginas foi preservada, mas usa somente slugs exclusivos `felipix-` e nunca altera páginas existentes, inclusive do BuddyPress.
+- A criação automática de páginas foi preservada, mas usa somente slugs exclusivos `fpay-` e nunca altera páginas existentes, inclusive do BuddyPress.
 
 ## Atualização 1.15.22
 
-- Todos os identificadores internos foram atualizados para o prefixo exclusivo `felipix`, conforme a revisão do WordPress.org.
+- Todos os identificadores internos foram atualizados para o prefixo exclusivo `fpay`, conforme a revisão do WordPress.org.
 - A atualização migra automaticamente dados de instalações anteriores: produtos, pedidos, configurações, páginas gerenciadas e metadados.
 - Os estilos e scripts das páginas do cliente e do painel passaram a ser carregados pelas APIs oficiais de enqueue do WordPress.
 - Reforçada a autorização administrativa: alterações de conta pela solicitação de senha exigem também a permissão `edit_user` para aquele usuário.
@@ -199,7 +199,7 @@ Assista ao passo a passo para criar sua loja com o Felipenor PIX Checkout for Me
 - Corrigido o botão **Esqueci minha senha**: o formulário de recuperação é aberto pela página pública de login do cliente, sem encaminhar compradores ao `wp-login.php`.
 - As páginas de login, recuperação e redefinição de senha, com seus respectivos shortcodes, são criadas na ativação e reparadas automaticamente quando necessário.
 - Adicionada uma mensagem clara caso o serviço de e-mail da hospedagem não consiga enviar o link de redefinição.
-- A ativação não altera mais páginas existentes: quando um slug necessário estiver ocupado, o plugin cria uma página própria com prefixo `felipix-` e preserva integralmente o conteúdo do site.
+- A ativação não altera mais páginas existentes: quando um slug necessário estiver ocupado, o plugin cria uma página própria com prefixo `fpay-` e preserva integralmente o conteúdo do site.
 - Revisadas as leituras de pedidos, a invalidação do cache e a proteção de ações administrativas.
 
 ## Histórico de versões anteriores
@@ -219,7 +219,7 @@ Assista ao passo a passo para criar sua loja com o Felipenor PIX Checkout for Me
 
 ### 1.5.13
 
-- Adicionado o shortcode `[felipix_login_cliente_publico]` e a criação automática da página de login do cliente.
+- Adicionado o shortcode `[fpay_login_cliente_publico]` e a criação automática da página de login do cliente.
 - O visual de cadastro e login passou a funcionar de forma independente do tema.
 
 ### 1.5.12
@@ -325,15 +325,15 @@ Assista ao passo a passo para criar sua loja com o Felipenor PIX Checkout for Me
 ### 1.3.0
 
 - Criado painel administrativo com produtos, pedidos, clientes, páginas, checkout, carrinho, Área do Cliente e campos personalizados.
-- Adicionado `[felipix_area_cliente]`, campos personalizados salvos com pedidos e correção de páginas de produto com erro 404.
+- Adicionado `[fpay_area_cliente]`, campos personalizados salvos com pedidos e correção de páginas de produto com erro 404.
 
 ### 1.2.0
 
-- Criadas automaticamente as páginas Loja, Carrinho e Checkout; adicionado o shortcode `[felipix_checkout]` e a configuração de página de checkout.
+- Criadas automaticamente as páginas Loja, Carrinho e Checkout; adicionado o shortcode `[fpay_checkout]` e a configuração de página de checkout.
 
 ### 1.1.0
 
-- Adicionadas galerias de imagens, resumo curto, quantidade e estoque, carrinho e shortcode `[felipix_cart]`.
+- Adicionadas galerias de imagens, resumo curto, quantidade e estoque, carrinho e shortcode `[fpay_cart]`.
 
 ### 1.0.0
 
