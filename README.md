@@ -88,6 +88,31 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.31
+
+- Renomeação completa da identificação interna para **FPay**: classes PHP, hooks, opções, metadados, post type de produtos, assets, IDs, classes CSS, JavaScript e páginas administrativas adotam o prefixo `fpay`.
+- Adicionado o shortcode principal **`[fpay]`** para mostrar a loja. Os demais shortcodes agora também usam o prefixo `fpay_`.
+- Os shortcodes antigos não são mais registrados. Na atualização, páginas criadas pelo plugin são migradas com segurança para os shortcodes FPay.
+- Configurações, pedidos, produtos, metadados, páginas e identificadores armazenados por instalações anteriores são copiados para o novo padrão sem apagar dados existentes.
+
+## Tutorial em vídeo
+
+Assista ao passo a passo para criar sua loja com o Felipenor PIX Checkout for Mercado Pago: [Tutorial no YouTube](https://www.youtube.com/watch?v=41bkG4qX6qw).
+
+## Atualização 1.15.30
+
+- Adicionadas configurações individuais para **PIX**, **cartão** e **boleto**. O PIX continua no checkout da loja; cartão e boleto seguem para o Checkout Pro oficial do Mercado Pago.
+- A forma de pagamento escolhida é validada no servidor. Não é possível usar pelo navegador uma modalidade que o administrador desativou.
+- Adicionado limite configurável de parcelas. As parcelas, juros e aprovação são calculados pelo próprio Mercado Pago de acordo com cartão, valor e conta vendedora.
+- Dark Mode reformulado com contraste superior, botões modernos e CSS isolado para não modificar cabeçalho, rodapé ou conteúdos de outros temas/plugins.
+- O aviso de apoio agora tem botão azul para avaliar o plugin no WordPress.org.
+
+## Atualização 1.15.29
+
+- Corrigido um problema de instalações antigas que podiam associar por engano uma página de outro plugin às configurações do Felipenor PIX. Isso podia fazer a página **Membros** do BuddyPress receber o template, CSS ou redirecionamento da loja.
+- Agora o plugin só trata uma página como sua quando ela possui o metadado interno de página gerenciada ou um shortcode próprio. Um ID salvo isoladamente nunca mais é suficiente.
+- Durante ativação e atualização, IDs antigos que apontam para páginas externas são descartados com segurança, e o plugin cria sua própria página com URL exclusiva.
+
 ## Atualização 1.15.28
 
 - Em **Produtos PIX**, foi adicionada a coluna **Posição**: arraste um produto pela alça `↕` ou digite o número desejado. A Loja passa a exibir os produtos nessa ordem, sem precisar alterar a data de publicação.

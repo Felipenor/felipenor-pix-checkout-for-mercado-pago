@@ -869,6 +869,11 @@
 
 		.code-item span { color: #b6c3d6; font-size: .84rem; text-align: right; }
 
+		/* ---------- Tutorial em vídeo ---------- */
+		.video-tutorial { background: #edf3fa; }
+		.video-frame { overflow: hidden; max-width: 920px; margin: 34px auto 0; border: 1px solid var(--line); border-radius: 20px; background: #081c32; box-shadow: var(--shadow); }
+		.video-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
 		.notice-box {
 			display: grid;
 			grid-template-columns: auto 1fr;
@@ -1133,6 +1138,7 @@
 				<div class="nav-links">
 					<a href="#recursos">Recursos</a>
 					<a href="#instalacao">Instalação</a>
+					<a href="#tutorial">Tutorial</a>
 					<a href="#shortcodes">Shortcodes</a>
 					<a href="#conta">Área do Cliente</a>
 					<a class="nav-cta" href="#configuracao">Como configurar</a>
@@ -1143,7 +1149,7 @@
 		<main id="inicio">
 			<div class="wrap hero">
 				<div>
-					<p class="eyebrow hero-in d1">Plugin para WordPress · versão 1.15.28</p>
+					<p class="eyebrow hero-in d1">Plugin para WordPress · versão 1.15.31</p>
 					<h1 class="hero-in d2">Uma loja leve.<br>PIX direto no <span class="grad">checkout.</span></h1>
 					<p class="hero-copy hero-in d3">Cadastre produtos, monte um carrinho e receba pagamentos PIX pelo Mercado Pago — com uma experiência de compra integrada ao seu site WordPress.</p>
 					<div class="actions hero-in d4">
@@ -1323,6 +1329,17 @@
 		</div>
 	</section>
 
+	<section class="video-tutorial" id="tutorial">
+		<div class="wrap">
+			<p class="section-kicker reveal">Aprenda na prática</p>
+			<h2 class="section-heading reveal" style="--reveal-delay:.06s">Tutorial: crie sua loja com o Felipenor PIX Checkout for Mercado Pago.</h2>
+			<p class="section-lead reveal" style="--reveal-delay:.12s">Assista ao passo a passo para instalar, configurar e montar sua loja no WordPress.</p>
+			<div class="video-frame reveal" style="--reveal-delay:.18s">
+				<iframe src="https://www.youtube.com/embed/41bkG4qX6qw?rel=0" title="Tutorial: crie sua loja com o Felipenor PIX Checkout for Mercado Pago" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</div>
+		</div>
+	</section>
+
 	<section class="shortcodes" id="shortcodes">
 		<div class="wrap">
 			<p class="section-kicker reveal">Personalize as páginas</p>
@@ -1330,15 +1347,15 @@
 			<p class="section-lead reveal" style="--reveal-delay:.12s">As páginas criadas pelo plugin já recebem os shortcodes correspondentes. Você também pode inseri-los em outras páginas.</p>
 
 			<div class="code-grid">
-				<div class="code-item reveal" style="--reveal-delay:.0s"><code>[felipix_products]</code><span>Vitrine de produtos</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.05s"><code>[felipix_products limit="12"]</code><span>Vitrine limitada</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.1s"><code>[felipix_cart]</code><span>Carrinho de compras</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.15s"><code>[felipix_checkout]</code><span>Checkout do carrinho</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.2s"><code>[felipix_checkout id="123"]</code><span>Checkout de um produto</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.25s"><code>[felipix_portal_cliente]</code><span>Portal de conta e pedidos do cliente</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.3s"><code>[felipix_login_cliente_publico]</code><span>Login público exclusivo para clientes</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.35s"><code>[felipix_recuperar_senha_cliente]</code><span>Recuperação de senha do cliente</span></div>
-				<div class="code-item reveal" style="--reveal-delay:.4s"><code>[felipix_redefinir_senha_cliente]</code><span>Definição de nova senha</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.0s"><code>[fpay_products]</code><span>Vitrine de produtos</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.05s"><code>[fpay_products limit="12"]</code><span>Vitrine limitada</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.1s"><code>[fpay_cart]</code><span>Carrinho de compras</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.15s"><code>[fpay_checkout]</code><span>Checkout do carrinho</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.2s"><code>[fpay_checkout id="123"]</code><span>Checkout de um produto</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.25s"><code>[fpay_portal_cliente]</code><span>Portal de conta e pedidos do cliente</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.3s"><code>[fpay_login_cliente_publico]</code><span>Login público exclusivo para clientes</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.35s"><code>[fpay_recuperar_senha_cliente]</code><span>Recuperação de senha do cliente</span></div>
+				<div class="code-item reveal" style="--reveal-delay:.4s"><code>[fpay_redefinir_senha_cliente]</code><span>Definição de nova senha</span></div>
 			</div>
 
 			<div class="notice-box reveal" style="--reveal-delay:.2s">
@@ -1476,328 +1493,5 @@
 			}
 		})();
 	</script>
-</body>
-</html>
-
-
-<style>
-#felipenor-youtube-popup {
-    position: fixed;
-    left: 15px;
-    bottom: 15px;
-    right: auto;
-    top: auto;
-    width: 360px;
-    max-width: calc(100vw - 30px);
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: 10px;
-    overflow: hidden;
-    z-index: 2147483000;
-    box-shadow: 0 4px 20px rgba(0,0,0,.35);
-}
-
-#felipenor-youtube-popup.felipenor-hidden {
-    display: none !important;
-}
-
-#felipenor-youtube-popup iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
-
-#felipenor-youtube-close {
-    position: absolute;
-    top: 7px;
-    right: 7px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: rgba(0,0,0,.8);
-    color: #fff;
-    font: bold 25px Arial, sans-serif;
-    text-decoration: none;
-    line-height: 1;
-    z-index: 2;
-    cursor: pointer;
-}
-
-#felipenor-youtube-close:hover {
-    background: #e53935;
-}
-
-.felipenor-music-note {
-    position: fixed;
-    pointer-events: none;
-    z-index: 2147483002;
-    font-size: 21px;
-    user-select: none;
-    animation: felipenor-note-animation 1.5s ease-out forwards;
-}
-
-@keyframes felipenor-note-animation {
-    0% {
-        opacity: 1;
-        transform: translateY(0) rotate(0deg) scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(-45px) rotate(25deg) scale(1.5);
-    }
-}
-
-@media (max-width: 480px) {
-    #felipenor-youtube-popup {
-        width: 280px;
-    }
-}
-</style>
-
-<div id="felipenor-youtube-popup">
-    <iframe
-        id="felipenor-youtube-frame"
-        title="Vídeo do YouTube"
-        src="about:blank"
-        loading="eager"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen>
-    </iframe>
-
-    <a
-        id="felipenor-youtube-close"
-        href="https://www.youtube.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Fechar e abrir vídeo no YouTube">×</a>
-</div>
-
-<script>
-(function () {
-    "use strict";
-
-    const videos = [
-        "277W6mWuE-o",
-        "2DXvEutCUJ0",
-        "spnNZg6CpAA",
-        "ZgOYrcSPTLk",
-        "lXqGlXhwi_4",
-        "8C3PuYuJxHI",
-        "0uVdmiQs-80",
-        "3pbGsdvg--4",
-        "6myOmfCcwv4",
-        "ElWyIQs3d64",
-        "6HqJH8Vf0IA",
-        "Z56VyICr_gs",
-        "eEde8r3lSGA",
-        "3-0_vRT48F4",
-        "SHe49S7lpvs",
-        "3M9c-aPMHtk",
-        "r65hBefPMFA",
-        "EL99ePChnG4",
-        "X48NsvjOEC8",
-        "E79Ggli3a30",
-        "aW-eaYPKbTw",
-        "ydo0HYPBitM",
-        "HRRRUHbg4ps",
-        "-06RnQ4hF4o",
-        "LdcMtSvQyDM",
-        "g6HYnyMCxYI",
-        "U1Jb5CRQDFc",
-        "2XT3llEl4tY",
-        "C1CYIwOcNl4",
-        "slU5wIIe9kA",
-        "dnKj1O8Mo8A",
-        "kJUhWUzd-OM",
-        "kR3HE2hZVRg",
-        "Rm4YIX8hn2E",
-        "yQqDhAGCid0",
-        "d9Zt2pEnkE0",
-        "I0GFon4JCJY",
-        "f09uzCKnsjk",
-        "4rs0QGEnWxA",
-        "ECSz5wJ_dds",
-        "T1SSibj1PyY",
-        "YDGYXVdqqzM",
-        "tgJMeW1OCfg",
-        "rPLyDRC--zE",
-        "udfPBPHntfw",
-        "L6KU7pZHvN8",
-        "PrMCJ8Ax4v4",
-        "XYURaLDqXG4",
-        "YsjYRvK3KFg",
-        "UXbVpB1SVV8",
-        "8pQjNYdmYcU"
-    ];
-
-    function iniciarFelipenorPlayer() {
-        const popup = document.getElementById("felipenor-youtube-popup");
-        const frame = document.getElementById("felipenor-youtube-frame");
-        const closeButton = document.getElementById("felipenor-youtube-close");
-
-        if (!popup || !frame || !closeButton) return;
-
-        if (popup.dataset.initialized === "true") return;
-        popup.dataset.initialized = "true";
-
-        const video = videos[Math.floor(Math.random() * videos.length)];
-        const youtubeUrl = "https://www.youtube.com/watch?v=" + video;
-
-        closeButton.href = youtubeUrl;
-
-        frame.src =
-            "https://www.youtube.com/embed/" +
-            video +
-            "?autoplay=1&mute=1&controls=1&rel=0&playsinline=1";
-
-        closeButton.addEventListener("click", function () {
-            popup.classList.add("felipenor-hidden");
-            frame.src = "about:blank";
-        });
-
-        /* Notas musicais */
-        const symbols = ["♪", "♫", "♬", "♩"];
-        const colors = [
-            "#ffb6c1",
-            "#add8e6",
-            "#e6b3ff",
-            "#fff0a6",
-            "#b5f2c2",
-            "#ffd1a9"
-        ];
-
-        let lastNoteTime = 0;
-
-        document.addEventListener("mousemove", function (event) {
-            const now = Date.now();
-
-            if (now - lastNoteTime < 90) return;
-            lastNoteTime = now;
-
-            const note = document.createElement("div");
-            note.className = "felipenor-music-note";
-
-            note.textContent =
-                symbols[Math.floor(Math.random() * symbols.length)];
-
-            note.style.left = event.clientX + "px";
-            note.style.top = event.clientY + "px";
-
-            note.style.color =
-                colors[Math.floor(Math.random() * colors.length)];
-
-            document.body.appendChild(note);
-
-            const notes = document.querySelectorAll(".felipenor-music-note");
-
-            if (notes.length > 35) {
-                notes[0].remove();
-            }
-
-            note.addEventListener("animationend", function () {
-                note.remove();
-            });
-        });
-    }
-
-    /*
-     * Inicializa assim que o código encontra os elementos.
-     * Não aguarda imagens, vídeos ou o evento window.load.
-     */
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            iniciarFelipenorPlayer,
-            { once: true }
-        );
-    } else {
-        iniciarFelipenorPlayer();
-    }
-})();
-</script>
-
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    .popup {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background-color: rgba(0, 252, 252, 0.8); /* Cor ciano com transparência */
-      padding: 20px;
-      color: white; /* Altera a cor do texto para branco */
-      z-index: 999; /* Garante que o pop-up esteja acima de outros elementos */
-    }
-
-    .overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.5); 
-      z-index: 998; 
-    }
-
-    .close {
-      position: absolute;
-      top: 5px;
-      right: 10px;
-      font-size: 30px; 
-      cursor: pointer;
-      color: white; 
-      background-color: red; 
-      padding: 5px 10px; 
-      font-weight: bold; 
-    }
-  </style>
-  <title>Pop-up</title>
-</head>
-<body>
-  <div class="overlay" id="overlay"></div>
-  <div class="popup" id="popup">
-    <a class="close" id="close"
-       href="https://www.youtube.com/channel/UC3THqpLnrmjAnVJ93MaGfZw?sub_confirmation=1"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Fechar e abrir a confirmação de inscrição no canal do YouTube">&times;</a>
-    <h3>Inscreva-se No Meu Canal Do YouTube</h3>
-    <div id="___ytsubscribe_0" style="text-indent: 0px; ... ... margin: 0px; padding: 0px; background: transparent; border-style: none; float: none; line-height: normal; font-size: 1px; vertical-align: baseline; display: inline-block; width: 167px; height: 48px;">
-      <iframe ... ... ng-non-bindable="" frameborder="0" hspace="0" marginheight="0" marginwidth="0" scrolling="no" style="position: static; top: 0px; width: 167px; margin: 0px; border-style: none; left: 0px; ... ... visibility: visible; height: 48px;" tabindex="0" vspace="0" width="100%" id="I0_1698607711535" name="I0_1698607711535" ... ... src="https://www.youtube.com/subscribe_embed?usegapi=1&amp;channelid=UC3THqpLnrmjAnVJ93MaGfZw&amp;layout=full&amp;count=default&amp;origin=https%3A%2F%2Ffelipenordesenvolvedor.epizy.com&amp;gsrc=3p&amp;ic=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.pt_BR.QGnElhmNq_g.O%2Fd%3D1%2Frs%3DAHpOoo9sYmUA9Em_tDOz-9hNXbfp8V_wsQ%2Fm%3D__features__#_methods=onPlusOne%2C_ready%2C_close%2C_open%2C_resizeMe%2C_renderstart%2Concircled%2Cdrefresh%2Cerefresh%2Conload&amp;id=I0_1698607711535&amp;_gfid=I0_1698607711535&amp;parent=https%3A%2F%2Ffelipenordesenvolvedor.epizy.com&amp;pfname=&amp;rpctoken=15504248" ... ... data-gapiattached="true"></iframe>
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      var popup = document.getElementById('popup');
-      var overlay = document.getElementById('overlay');
-      var close = document.getElementById('close');
-
-      function openPopup() {
-        popup.style.display = 'block';
-        overlay.style.display = 'block';
-      }
-
-      function closePopup() {
-        popup.style.display = 'none';
-        overlay.style.display = 'none';
-      }
-
-      overlay.addEventListener('click', closePopup);
-      close.addEventListener('click', closePopup);
-
-      openPopup(); // Chama a função para abrir o pop-up
-    });
-  </script>
 </body>
 </html>
