@@ -1,6 +1,6 @@
 # Felipenor PIX Checkout for Mercado Pago
 
-Plugin independente para WordPress que permite criar e administrar uma loja virtual, cadastrar produtos e receber pagamentos via PIX pelo Mercado Pago, com carrinho e checkout próprios, sem exigir WooCommerce. Não é afiliado nem endossado pelo Mercado Pago.
+Plugin independente para WordPress que permite criar e administrar uma loja virtual, cadastrar produtos e receber pagamentos pelo Mercado Pago, com carrinho e checkout próprios, sem exigir WooCommerce. Não é afiliado nem endossado pelo Mercado Pago.
 
 > **Atenção:** este plugin integra com a API do Mercado Pago. Teste o fluxo completo com credenciais de teste antes de ativar pagamentos em produção.
 
@@ -8,7 +8,7 @@ Plugin independente para WordPress que permite criar e administrar uma loja virt
 
 - Cadastro de produtos físicos e digitais, com preço atual, valor antigo opcional para promoções, imagens, resumo e controle de estoque.
 - Exibição automática do desconto e da economia quando o valor antigo for maior que o valor atual.
-- Prévia configurável de parcelas por produto para uma futura integração de cartão: o administrador define o máximo e pode deixar o comprador escolher a quantidade. Nesta versão, o pagamento continua exclusivamente por PIX à vista.
+- Formas de pagamento configuráveis: **Pix** no checkout da loja e, quando habilitados, **cartão e boleto** no Checkout Pro do Mercado Pago.
 - Vitrine de produtos com busca, carrinho rápido e checkout centralizado.
 - Geração de QR Code PIX e código copia e cola.
 - Atualização do status do pedido por notificações (webhook) e consulta de pagamento.
@@ -35,7 +35,14 @@ Plugin independente para WordPress que permite criar e administrar uma loja virt
 
 ## Instalação
 
-### Pelo painel do WordPress
+### Pelo diretório do WordPress
+
+1. No painel, acesse **Plugins > Adicionar novo**.
+2. Procure por **Felipenor PIX Checkout for Mercado Pago**, clique em **Instalar agora** e depois em **Ativar**.
+
+[Ver o plugin no WordPress.org](https://br.wordpress.org/plugins/felipenor-pix-checkout-for-mercado-pago/)
+
+### Enviando o arquivo ZIP
 
 1. Acesse **Plugins > Adicionar novo > Enviar plugin**.
 2. Selecione o arquivo ZIP do plugin e clique em **Instalar agora**.
