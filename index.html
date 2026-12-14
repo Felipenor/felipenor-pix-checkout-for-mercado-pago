@@ -4,6 +4,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#101a30">
+	<link rel="icon" type="image/jpeg" href="https://ps.w.org/felipenor-pix-checkout-for-mercado-pago/assets/icon-128x128.jpg?rev=3860084">
+	<link rel="apple-touch-icon" href="https://ps.w.org/felipenor-pix-checkout-for-mercado-pago/assets/icon-128x128.jpg?rev=3860084">
 	<meta name="description" content="Felipenor PIX Checkout for Mercado Pago: uma loja WordPress independente com produtos, carrinho, checkout e pagamentos PIX.">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Felipenor PIX Checkout for Mercado Pago">
@@ -155,15 +157,14 @@
 			display: grid;
 			width: 40px;
 			height: 40px;
+			overflow: hidden;
 			place-items: center;
 			border: 1px solid rgba(255,255,255,.2);
 			border-radius: 13px;
-			background: linear-gradient(145deg, rgba(40,215,160,.25), rgba(102,168,255,.2));
-			color: var(--green);
-			font-size: 1.3rem;
-			font-weight: 800;
+			background: #fff;
 			transition: transform .45s var(--ease-spring), box-shadow .3s ease;
 		}
+		.brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 		.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); box-shadow: 0 0 26px rgba(40,215,160,.4); }
 
@@ -1166,7 +1167,7 @@
 			<div class="wrap">
 				<nav aria-label="Navegação principal">
 				<a class="brand" href="#inicio">
-					<span class="brand-mark" aria-hidden="true">P</span>
+					<span class="brand-mark"><img src="https://ps.w.org/felipenor-pix-checkout-for-mercado-pago/assets/icon-128x128.jpg?rev=3860084" alt=""></span>
 					<span>Felipenor <span style="color:#9eacc1;font-weight:550">PIX Checkout for Mercado Pago</span></span>
 				</a>
 				<div class="nav-links">
