@@ -88,6 +88,12 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.32
+
+- Corrigidos links de páginas automáticas de instalações antigas que ainda usavam o prefixo anterior: páginas comprovadamente gerenciadas pelo plugin agora passam a usar URLs com `fpay-`.
+- A migração é segura: somente páginas com metadado interno do FPay ou shortcode FPay são alteradas; páginas do BuddyPress, de outros plugins e páginas comuns do site permanecem intactas.
+- Reformulado o aviso de apoio no painel administrativo, com texto mais claro e botões separados para doação via PIX, informações sobre o criador e avaliação no WordPress.org.
+
 ## Atualização 1.15.31
 
 - Renomeação completa da identificação interna para **FPay**: classes PHP, hooks, opções, metadados, post type de produtos, assets, IDs, classes CSS, JavaScript e páginas administrativas adotam o prefixo `fpay`.
