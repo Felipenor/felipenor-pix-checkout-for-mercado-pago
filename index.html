@@ -18,6 +18,7 @@
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 	<style>
 		:root {
+			--site-header-height: 89px;
 			color-scheme: light;
 			--ink: #14213b;
 			--muted: #64728a;
@@ -113,6 +114,22 @@
 		}
 
 		header, main, footer { position: relative; z-index: 1; }
+
+		.site-header {
+			position: fixed;
+			top: 0;
+			left: 0;
+			z-index: 80;
+			width: 100%;
+			border-bottom: 1px solid rgba(255,255,255,.13);
+			background: rgba(16,26,48,.92);
+			box-shadow: 0 8px 28px rgba(0,0,0,.12);
+			backdrop-filter: blur(14px);
+		}
+
+		.site-header nav { border-bottom: 0; }
+		.top main { padding-top: var(--site-header-height); }
+		section[id] { scroll-margin-top: calc(var(--site-header-height) + 18px); }
 
 		nav {
 			display: flex;
@@ -1092,6 +1109,7 @@
 		}
 
 		@media (max-width: 600px) {
+			:root { --site-header-height: 76px; }
 			.wrap { width: min(100% - 30px, 1120px); }
 			nav { align-items: flex-start; }
 			.brand { font-size: .86rem; }
@@ -1144,8 +1162,9 @@
 		<div class="orb orb-1" aria-hidden="true"></div>
 		<div class="orb orb-2" aria-hidden="true"></div>
 
-		<header class="wrap">
-			<nav aria-label="Navegação principal">
+		<header class="site-header">
+			<div class="wrap">
+				<nav aria-label="Navegação principal">
 				<a class="brand" href="#inicio">
 					<span class="brand-mark" aria-hidden="true">P</span>
 					<span>Felipenor <span style="color:#9eacc1;font-weight:550">PIX Checkout for Mercado Pago</span></span>
@@ -1158,7 +1177,8 @@
 					<a href="#conta">Área do Cliente</a>
 					<a class="nav-cta" href="#configuracao">Como configurar</a>
 				</div>
-			</nav>
+				</nav>
+			</div>
 		</header>
 
 		<main id="inicio">
@@ -1168,7 +1188,7 @@
 					<h1 class="hero-in d2">Uma loja leve.<br>PIX direto no <span class="grad">checkout.</span></h1>
 					<p class="hero-copy hero-in d3">Cadastre produtos, monte um carrinho e receba pagamentos PIX pelo Mercado Pago — com uma experiência de compra integrada ao seu site WordPress.</p>
 					<div class="actions hero-in d4">
-						<a class="button button-primary" href="https://br.wordpress.org/plugins/felipenor-pix-checkout-for-mercado-pago/" target="_blank" rel="noopener noreferrer">Instalar via WordPress.org <span class="arrow" aria-hidden="true">↗</span></a>
+						<a class="button button-primary" href="https://wordpress.org/plugins/search/felipenor-pix-checkout-for-mercado-pago" target="_blank" rel="noopener noreferrer">Instalar via WordPress.org <span class="arrow" aria-hidden="true">↗</span></a>
 						<a class="button button-secondary" href="#instalacao">Como instalar <span class="arrow arrow-down" aria-hidden="true">→</span></a>
 						<a class="button button-secondary" href="#recursos">Explorar recursos <span class="arrow arrow-down" aria-hidden="true">↓</span></a>
 						<a class="button button-secondary" href="https://github.com/Felipenor/felipenor-pix-checkout-for-mercado-pago" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
@@ -1336,7 +1356,7 @@
 					<p class="setup-foot">A conta precisa ter PIX habilitado. Para produção, use credenciais de produção e um site com HTTPS. Nunca compartilhe ou publique seu Access Token.</p>
 					<div class="actions">
 						<a class="button button-primary" href="https://www.mercadopago.com.br/developers/panel/app" target="_blank" rel="noopener noreferrer">Abrir integrações Mercado Pago <span class="arrow" aria-hidden="true">↗</span></a>
-						<a class="button button-secondary" href="https://br.wordpress.org/plugins/felipenor-pix-checkout-for-mercado-pago/" target="_blank" rel="noopener noreferrer">Instalar via WordPress.org <span class="arrow" aria-hidden="true">↗</span></a>
+						<a class="button button-secondary" href="https://wordpress.org/plugins/search/felipenor-pix-checkout-for-mercado-pago" target="_blank" rel="noopener noreferrer">Instalar via WordPress.org <span class="arrow" aria-hidden="true">↗</span></a>
 						<a class="button button-secondary" href="https://github.com/Felipenor/felipenor-pix-checkout-for-mercado-pago" target="_blank" rel="noopener noreferrer">Instalar via GitHub <span class="arrow" aria-hidden="true">↗</span></a>
 					</div>
 				</div>
