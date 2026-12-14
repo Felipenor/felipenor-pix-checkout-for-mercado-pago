@@ -1129,11 +1129,12 @@
 
 		/* Em telas menores de computador e tablets, usa a navegação compacta. */
 		@media (max-width: 900px) {
+			:root { --site-header-height: 96px; }
 			nav { position: relative; align-items: center; }
 			.brand { flex: 1; }
 			.brand-mark { flex-shrink: 0; }
-			.brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-			.brand > span:last-child > span { display: none; }
+			.brand > span:last-child { overflow: visible; text-overflow: clip; white-space: normal; font-size: .82rem; line-height: 1.22; }
+			.brand > span:last-child > span { display: inline; }
 			.nav-toggle { display: block; flex: 0 0 42px; }
 			.nav-links { display: none; position: absolute; top: calc(100% + 10px); right: 0; left: 0; gap: 0; padding: 8px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(16,26,48,.98); box-shadow: 0 18px 40px rgba(0,0,0,.28); font-size: .9rem; }
 			.nav-links.is-open { display: grid; }
@@ -1143,13 +1144,13 @@
 		}
 
 		@media (max-width: 600px) {
-			:root { --site-header-height: 76px; }
+			:root { --site-header-height: 96px; }
 			.wrap { width: min(100% - 30px, 1120px); }
 			nav { position: relative; align-items: center; }
 			.brand { flex: 1; font-size: .9rem; }
 			.brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
-			.brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-			.brand > span:last-child > span { display: none; }
+			.brand > span:last-child { overflow: visible; text-overflow: clip; white-space: normal; font-size: .78rem; line-height: 1.2; }
+			.brand > span:last-child > span { display: inline; }
 			.nav-toggle { display: block; flex: 0 0 42px; }
 			.nav-links { display: none; position: absolute; top: calc(100% + 10px); right: 0; left: 0; gap: 0; padding: 8px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(16,26,48,.98); box-shadow: 0 18px 40px rgba(0,0,0,.28); font-size: .9rem; }
 			.nav-links.is-open { display: grid; }
