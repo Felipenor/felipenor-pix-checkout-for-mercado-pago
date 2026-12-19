@@ -88,6 +88,13 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.33
+
+- Adicionada a tela **Menu do Site**, desativada por padrão. Ela cria uma barra opcional apenas com páginas gerenciadas pelo FPay, sem substituir nem editar o menu do tema ou páginas de outros plugins.
+- Os links selecionados podem ser reorganizados por arrastar e soltar diretamente no painel.
+- Adicionada a tela **Sugestões** e o botão **Deixe sua sugestão** no aviso de apoio. As mensagens ficam salvas no próprio WordPress, sem Formspree ou outro formulário externo.
+- Adicionada a participação opcional na comunidade FPay, também desativada por padrão. Somente após o aceite explícito do administrador, ela informa ao serviço FPay a URL pública do site e a versão do plugin. Pedidos, clientes, senhas, CPF, endereços e credenciais nunca são enviados.
+
 ## Atualização 1.15.32
 
 - Corrigidos links de páginas automáticas de instalações antigas que ainda usavam o prefixo anterior: páginas comprovadamente gerenciadas pelo plugin agora passam a usar URLs com `fpay-`.
