@@ -88,6 +88,13 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.36
+
+- Adicionada a guia opcional **Temas da Loja**. A vitrine clássica continua sendo o padrão e permanece como estava.
+- Criado o tema **Páginas completas de produto**: ao clicar na imagem, no título ou em **Ver produto completo**, o comprador abre uma página exclusiva com galeria, descrição completa, preço e compra. Assim, textos extensos deixam de deformar a vitrine.
+- A **Central do Plugin** agora aparece e funciona somente no site oficial do criador (`consoledevideogame.epizy.com`); ela não fica disponível em outras lojas que usam o plugin.
+- Adicionado ao aviso fixo do painel o botão **Conheça a loja do criador**, com link para a loja oficial do Felipenor.
+
 ## Atualização 1.15.35
 
 - Corrigidos os nomes exibidos nas novas telas administrativas: o nome completo **Felipenor PIX Checkout for Mercado Pago** passa a ser usado em menus, textos, Central, Sugestões e participação opcional.
