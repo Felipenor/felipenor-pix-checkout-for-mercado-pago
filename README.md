@@ -25,7 +25,7 @@ Plugin independente para WordPress que permite criar e administrar uma loja virt
 - **Dark Mode opcional**, desativado por padrão: o administrador pode ativá-lo manualmente, definir modo inicial, cores, tamanho, posição desktop/mobile, animações, tooltip, imagens da Biblioteca de Mídia e pré-visualizar o botão antes de salvar.
 - Preferência individual de modo claro ou escuro salva no navegador, com botão flutuante alinhado acima do carrinho sem interferir no checkout.
 - Modo de teste do Mercado Pago.
-- **Aviso de Cookies opcional**: banner flutuante configurável, com mensagem e botão editáveis, integrado à página de Política de Privacidade já criada pelo plugin.
+- **Aviso de Cookies opcional**: banner flutuante configurável, com mensagem, botão e posição editáveis, que aponta para a página de Política de Privacidade sem alterar o conteúdo dela.
 
 ## Requisitos
 
@@ -88,6 +88,11 @@ Cadastre produtos em **Felipenor PIX Checkout > Produtos PIX**. As páginas cria
 O botão **Esqueci minha senha** abre a recuperação diretamente pela página pública de login, para continuar funcionando mesmo quando o tema ou o cache do site interferir nas páginas auxiliares.
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
+
+## Atualização 1.15.39
+
+- Restaurada e preservada a aparência original da **Política de Privacidade**. O aviso de cookies agora somente aponta para essa página, sem reescrever nem adicionar conteúdo ao texto existente. Caso a seção inserida pela versão anterior exista, somente ela é removida automaticamente.
+- Adicionada a escolha de posição do aviso de cookies: **canto inferior direito** ou **canto inferior esquerdo**.
 
 ## Atualização 1.15.38
 
