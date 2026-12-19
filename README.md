@@ -89,6 +89,10 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.47
+
+- Corrigido o visual dos controles da imagem em tela cheia: as setas e o botão de fechar agora são circulares, contrastantes e ficam corretamente posicionados dentro da tela, sem receber a formatação do tema do site.
+
 ## Atualização 1.15.46
 
 - Corrigida a Política de Privacidade já criada em versões anteriores: se ela ainda não possuir a seção de cookies, o plugin a adiciona automaticamente na exibição da página, sem apagar nem substituir o texto personalizado pelo administrador.
