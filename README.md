@@ -88,6 +88,13 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.34
+
+- O pagamento por cartão deixa de abrir o Checkout Pro em outra página: o checkout passa a usar o formulário seguro integrado do Mercado Pago no próprio site.
+- O limite de parcelas configurado em cada produto agora é aplicado de verdade. O Mercado Pago mostra apenas as opções disponíveis para o cartão do comprador e informa os juros, se existirem.
+- Removidos textos que prometiam cartão “em breve” ou parcelas “sem juros” sem confirmação do Mercado Pago.
+- Adicionada a guia **Central FPay**, com acesso à Central protegida no Supabase para consultar instalações participantes e sugestões. Nenhum e-mail, senha ou credencial administrativa é armazenado no plugin.
+
 ## Atualização 1.15.33
 
 - Adicionada a tela **Menu do Site**, desativada por padrão. Ela cria uma barra opcional apenas com páginas gerenciadas pelo FPay, sem substituir nem editar o menu do tema ou páginas de outros plugins.
