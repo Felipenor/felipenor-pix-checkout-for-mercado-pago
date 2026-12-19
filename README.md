@@ -88,6 +88,11 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.35
+
+- Corrigidos os nomes exibidos nas novas telas administrativas: o nome completo **Felipenor PIX Checkout for Mercado Pago** passa a ser usado em menus, textos, Central, Sugestões e participação opcional.
+- **FPay** permanece apenas como prefixo técnico interno e namespace dos shortcodes, sem aparecer como nome público do plugin.
+
 ## Atualização 1.15.34
 
 - O pagamento por cartão deixa de abrir o Checkout Pro em outra página: o checkout passa a usar o formulário seguro integrado do Mercado Pago no próprio site.
