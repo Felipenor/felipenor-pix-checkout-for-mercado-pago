@@ -25,6 +25,7 @@ Plugin independente para WordPress que permite criar e administrar uma loja virt
 - **Dark Mode opcional**, desativado por padrão: o administrador pode ativá-lo manualmente, definir modo inicial, cores, tamanho, posição desktop/mobile, animações, tooltip, imagens da Biblioteca de Mídia e pré-visualizar o botão antes de salvar.
 - Preferência individual de modo claro ou escuro salva no navegador, com botão flutuante alinhado acima do carrinho sem interferir no checkout.
 - Modo de teste do Mercado Pago.
+- **Aviso de Cookies opcional**: banner flutuante configurável, com mensagem e botão editáveis, integrado à página de Política de Privacidade já criada pelo plugin.
 
 ## Requisitos
 
@@ -87,6 +88,12 @@ Cadastre produtos em **Felipenor PIX Checkout > Produtos PIX**. As páginas cria
 O botão **Esqueci minha senha** abre a recuperação diretamente pela página pública de login, para continuar funcionando mesmo quando o tema ou o cache do site interferir nas páginas auxiliares.
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
+
+## Atualização 1.15.37
+
+- Corrigido o tema **Páginas completas de produto** para ficar realmente diferente da vitrine clássica: os cards passam a levar para a página exclusiva do produto pela imagem, título e botão **Ver produto e comprar**. A compra e a descrição completa ficam organizadas nessa página.
+- Adicionada a guia **Aviso de Cookies** no painel. O administrador pode ativar ou desativar o aviso flutuante, editar a mensagem e o texto do botão.
+- A seção de Cookies é incluída na **Política de Privacidade** já existente e pode ser editada diretamente na guia Aviso de Cookies, sem criar uma segunda página nem substituir conteúdos fora dessa seção.
 
 ## Atualização 1.15.36
 
