@@ -91,6 +91,8 @@ Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **S
 
 ## Atualização 1.15.51
 
+- Ícones de sol e lua redesenhados, com tamanho padrão maior e a mesma aparência na prévia e no site.
+
 - A guia **Comentários** mostra quantos comentários de produtos aguardam moderação.
 - O aviso de apoio fica fixo nas telas do plugin. No login, na recuperação de senha e nas demais telas administrativas, o botão **X** fecha o aviso durante a sessão da aba.
 
