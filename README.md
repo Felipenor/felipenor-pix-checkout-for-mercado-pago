@@ -94,7 +94,8 @@ Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **S
 - Ícones de sol e lua redesenhados, com tamanho padrão maior e a mesma aparência na prévia e no site.
 
 - A guia **Comentários** mostra quantos comentários de produtos aguardam moderação.
-- O aviso de apoio fica fixo nas telas do plugin. No login, na recuperação de senha e nas demais telas administrativas, o botão **X** fecha o aviso durante a sessão da aba.
+- O aviso de apoio fica no painel administrativo. Nas telas do plugin, ele permanece visível. Nas demais telas administrativas, o botão **X** fecha o aviso durante a sessão da aba.
+- A mensagem de economia nos produtos tem contraste reforçado no modo escuro.
 
 ## Atualização 1.15.50
 
