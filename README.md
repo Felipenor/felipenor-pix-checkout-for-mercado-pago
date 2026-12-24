@@ -89,6 +89,11 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.51
+
+- A guia **Comentários** mostra quantos comentários de produtos aguardam moderação.
+- O aviso de apoio fica fixo nas telas do plugin. No login, na recuperação de senha e nas demais telas administrativas, o botão **X** fecha o aviso durante a sessão da aba.
+
 ## Atualização 1.15.50
 
 - Adicionado um link visível para o tutorial no YouTube logo abaixo do vídeo incorporado no readme do WordPress.org. Assim, na janela de instalação do painel WordPress — que não reproduz vídeos — o usuário pode abrir o tutorial diretamente.
