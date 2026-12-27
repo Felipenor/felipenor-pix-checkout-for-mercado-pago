@@ -89,6 +89,11 @@ O botão **Esqueci minha senha** abre a recuperação diretamente pela página p
 
 Quando a hospedagem não enviar o link de recuperação, o cliente pode usar **Solicitar nova senha ao dono da loja**. O pedido é registrado em **Felipenor PIX Checkout > Solicitações de senha** e o plugin tenta avisar o e-mail administrativo configurado em **Configurações > Geral**. Nessa tela, o administrador pode manter ou alterar o e-mail, digitar uma senha ou usar **Gerar senha segura**, atualizar a conta e copiar a mensagem pronta para encaminhar ao cliente.
 
+## Atualização 1.15.57
+
+- Adicionada a aba **Lixeira de anotações** no painel, para consultar e restaurar anotações ou excluí-las definitivamente.
+- A guia **Comentários** agora permite mover comentários de produtos para a lixeira do WordPress, onde podem ser restaurados ou excluídos definitivamente.
+
 ## Atualização 1.15.56
 
 - Adicionada a aba **Anotações** no painel para guardar ideias de produtos, lembretes e links de referência, com opções para editar e mover anotações para a lixeira.
